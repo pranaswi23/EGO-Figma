@@ -1,0 +1,5 @@
+Product,Entity,Operation,Campaign Id,Ad Group Id,Campaign Name,Ad Group Name,Start Date,End Date,State,Tactic,Budget Type,Budget,Cost Type,Bid Optimization,SKU,ASIN,Ad Group Default Bid,Bid,Targeting Expression,Ad Id,Targeting Id
+Sponsored Display,Campaign,Create,Epic-Global-vCPM-Campaign-2025,,,Epic Global - Brand Awareness (vCPM),20250120,,enabled,T00030,daily,1000,vCPM,,,,,,,,
+Sponsored Display,Ad group,Create,Epic-Global-vCPM-Campaign-2025,Brand-Awareness-AdGroup,,Brand Awareness - High Visibility,,,enabled,,,,,"Optimize for viewable impressions",,,8.00,,,,
+Sponsored Display,Product ad,Create,Epic-Global-vCPM-Campaign-2025,Brand-Awareness-AdGroup,,,,,enabled,,,,,SAMSQ65-4K,,,,,,
+Sponsored Display,Audience targeting,Create,Epic-Global-vCPM-Campaign-2025,Brand-Awareness-AdGroup,,,,,enabled,,,,,,,5.00,"views=(similar-product lookback=30)",,,

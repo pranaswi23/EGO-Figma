@@ -1,0 +1,454 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Epic Global Brand Colors */
+  --epic-green: #7cb342;
+  --epic-green-light: #a3d977;
+  --epic-green-dark: #558b2f;
+  --epic-orange: #ff8c42;
+  --epic-blue: #1ca7d8;
+  
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  
+  /* Primary = Epic Green */
+  --primary: #7cb342;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary = Light Green */
+  --secondary: #f1f8e9;
+  --secondary-foreground: #558b2f;
+  
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  
+  /* Accent = Epic Orange */
+  --accent: #ff8c42;
+  --accent-foreground: #ffffff;
+  
+  --destructive: #d32f2f;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f9f9f9;
+  --switch-background: #e0e0e0;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #7cb342;
+  
+  /* Chart Colors = Epic Brand Palette */
+  --chart-1: #7cb342;
+  --chart-2: #ff8c42;
+  --chart-3: #1ca7d8;
+  --chart-4: #a3d977;
+  --chart-5: #558b2f;
+  
+  --radius: 0.625rem;
+  
+  /* Sidebar */
+  --sidebar: #fafafa;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #7cb342;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f8e9;
+  --sidebar-accent-foreground: #558b2f;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #7cb342;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #f5f5f5;
+  --card: #242424;
+  --card-foreground: #f5f5f5;
+  --popover: #242424;
+  --popover-foreground: #f5f5f5;
+  
+  /* Primary = Brighter Epic Green for dark mode */
+  --primary: #8bc34a;
+  --primary-foreground: #1a1a1a;
+  
+  /* Secondary = Dark Green */
+  --secondary: #2d3a1f;
+  --secondary-foreground: #a3d977;
+  
+  --muted: #2a2a2a;
+  --muted-foreground: #a0a0a0;
+  
+  /* Accent = Epic Orange */
+  --accent: #ff8c42;
+  --accent-foreground: #1a1a1a;
+  
+  --destructive: #ef5350;
+  --destructive-foreground: #1a1a1a;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.05);
+  --ring: #8bc34a;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  
+  /* Chart Colors = Epic Brand Palette (brighter for dark mode) */
+  --chart-1: #8bc34a;
+  --chart-2: #ff8c42;
+  --chart-3: #29b6f6;
+  --chart-4: #aed581;
+  --chart-5: #689f38;
+  
+  /* Sidebar */
+  --sidebar: #1e1e1e;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #8bc34a;
+  --sidebar-primary-foreground: #1a1a1a;
+  --sidebar-accent: #2d3a1f;
+  --sidebar-accent-foreground: #a3d977;
+  --sidebar-border: #333333;
+  --sidebar-ring: #8bc34a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Mystical XP Progress Bar Animations */
+@keyframes bubble-rise-1 {
+  0% {
+    transform: translate(0%, 100%) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(10%, -150%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes bubble-rise-2 {
+  0% {
+    transform: translate(0%, 100%) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-15%, -150%) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes bubble-rise-3 {
+  0% {
+    transform: translate(0%, 100%) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(5%, -150%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes xp-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(124, 179, 66, 0.4),
+                0 0 20px rgba(124, 179, 66, 0.3),
+                0 0 30px rgba(124, 179, 66, 0.2),
+                inset 0 0 10px rgba(163, 217, 119, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(124, 179, 66, 0.8),
+                0 0 32px rgba(124, 179, 66, 0.6),
+                0 0 48px rgba(124, 179, 66, 0.4),
+                inset 0 0 16px rgba(163, 217, 119, 0.6);
+  }
+}
+
+@keyframes out-of-stock-flash {
+  0%, 100% {
+    background-color: rgba(239, 68, 68, 0.12);
+  }
+  50% {
+    background-color: rgba(239, 68, 68, 0.25);
+  }
+}
+
+.out-of-stock-row {
+  animation: out-of-stock-flash 3s ease-in-out infinite;
+}
+
+.dark .out-of-stock-row {
+  animation: out-of-stock-flash-dark 3s ease-in-out infinite;
+}
+
+@keyframes out-of-stock-flash-dark {
+  0%, 100% {
+    background-color: rgba(239, 68, 68, 0.15);
+  }
+  50% {
+    background-color: rgba(239, 68, 68, 0.3);
+  }
+}
+
+/* Responsive Layout Utilities */
+.responsive-page {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.responsive-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.responsive-sidebar {
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Ensure tables are responsive */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Responsive containers that adapt to screen size */
+@media (max-width: 768px) {
+  .responsive-sidebar {
+    min-width: 200px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1280px) {
+  .responsive-sidebar {
+    min-width: 240px;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1920px) {
+  .responsive-sidebar {
+    min-width: 280px;
+  }
+}
+
+@media (min-width: 1921px) {
+  .responsive-sidebar {
+    min-width: 320px;
+  }
+}
+
+.xp-progress-container {
+  position: relative;
+  overflow: visible !important;
+}
+
+.xp-progress-bar {
+  overflow: visible !important;
+}
+
+.xp-progress-bar [data-slot="progress-indicator"] {
+  background: linear-gradient(90deg, 
+    #7cb342 0%, 
+    #8bc34a 50%, 
+    #7cb342 100%) !important;
+  position: relative;
+  animation: xp-glow-pulse 4s ease-in-out infinite;
+  border-radius: 9999px;
+  overflow: visible;
+}
+
+.xp-progress-bar [data-slot="progress-indicator"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1px);
+  background-size: 
+    10% 100%,
+    15% 100%,
+    12% 100%,
+    18% 100%,
+    14% 100%;
+  background-position: 
+    5% 0%,
+    25% 0%,
+    45% 0%,
+    65% 0%,
+    85% 0%;
+  background-repeat: repeat-x;
+  animation: 
+    bubble-rise-1 3s ease-in-out infinite,
+    bubble-rise-1 3s ease-in-out 0.5s infinite,
+    bubble-rise-1 3s ease-in-out 1s infinite,
+    bubble-rise-1 3s ease-in-out 1.5s infinite,
+    bubble-rise-1 3s ease-in-out 2s infinite;
+  pointer-events: none;
+  opacity: 0.6;
+  border-radius: 9999px;
+}
+
+.xp-progress-bar [data-slot="progress-indicator"]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0.3) 0%, 
+    transparent 100%);
+  border-radius: 9999px 9999px 0 0;
+  pointer-events: none;
+}

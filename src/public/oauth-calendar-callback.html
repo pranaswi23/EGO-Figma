@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Calendar - Authorization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-center;
+            font-size: 40px;
+        }
+        .icon.loading {
+            background: #e0e7ff;
+            color: #667eea;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .icon.success {
+            background: #d1fae5;
+            color: #10b981;
+        }
+        .icon.error {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #1f2937;
+        }
+        p {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .message {
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4b5563;
+        }
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div id="icon" class="icon loading">
+            <div class="spinner">⏳</div>
+        </div>
+        <h1 id="title">Connecting to Google Calendar</h1>
+        <p id="description">Processing authorization...</p>
+        <div id="message" class="message" style="display:none;"></div>
+    </div>
+
+    <script>
+        const iconEl = document.getElementById('icon');
+        const titleEl = document.getElementById('title');
+        const descriptionEl = document.getElementById('description');
+        const messageEl = document.getElementById('message');
+
+        async function handleCallback() {
+            try {
+                console.log('🔄 OAuth callback page loaded');
+                console.log('📍 Current URL:', window.location.href);
+                console.log('🌐 Origin:', window.location.origin);
+                console.log('👀 Opener exists:', !!window.opener);
+                
+                // Parse URL parameters
+                const params = new URLSearchParams(window.location.search);
+                const code = params.get('code');
+                const error = params.get('error');
+                const errorDescription = params.get('error_description');
+                const state = params.get('state');
+
+                console.log('📦 URL params:', {
+                    hasCode: !!code,
+                    code: code ? `${code.substring(0, 20)}...` : null,
+                    error: error,
+                    errorDescription: errorDescription,
+                    state: state,
+                    allParams: Array.from(params.entries())
+                });
+
+                // Handle Google OAuth errors
+                if (error) {
+                    const errorMsg = errorDescription || error;
+                    console.error('❌ OAuth error from Google:', error, errorDescription);
+                    
+                    // Check for specific error types
+                    if (error === 'access_denied') {
+                        showError('You denied access to Google Calendar. Please try again and allow access.');
+                    } else if (error === 'redirect_uri_mismatch') {
+                        showError('Configuration error: Redirect URI mismatch. Please contact support.');
+                        console.error('🔴 REDIRECT URI MISMATCH - Add this to Google Cloud Console:', window.location.origin + '/oauth-calendar-callback.html');
+                    } else {
+                        showError(`Authorization failed: ${errorMsg}`);
+                    }
+                    
+                    notifyParent('error', { error: errorMsg });
+                    
+                    // Auto-close after 3 seconds on error
+                    setTimeout(() => window.close(), 3000);
+                    return;
+                }
+
+                if (!code) {
+                    console.error('❌ No authorization code received');
+                    console.error('🔍 Full URL:', window.location.href);
+                    showError('No authorization code received from Google. Please try again.');
+                    notifyParent('error', { error: 'No authorization code received' });
+                    
+                    // Auto-close after 3 seconds
+                    setTimeout(() => window.close(), 3000);
+                    return;
+                }
+
+                // Get base URL and construct redirect URI
+                const baseUrl = window.location.origin;
+                const redirectUri = `${baseUrl}/oauth-calendar-callback.html`;
+                
+                console.log('🔗 Redirect URI:', redirectUri);
+
+                // Get API endpoint - read from query param or localStorage
+                const projectId = params.get('project_id') || localStorage.getItem('epic_project_id');
+                if (!projectId) {
+                    const errorMsg = 'Project ID not found. Please ensure you are accessing this from the main application.';
+                    console.error('❌', errorMsg);
+                    throw new Error(errorMsg);
+                }
+                
+                console.log('🆔 Project ID:', projectId);
+                const apiUrl = `https://${projectId}.supabase.co/functions/v1/make-server-4ef460b2/calendar/exchange-token`;
+                console.log('🌐 API URL:', apiUrl);
+
+                // Exchange code for token
+                console.log('🔄 Exchanging authorization code for access token...');
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ code, redirectUri })
+                });
+
+                console.log('📡 Token exchange response status:', response.status);
+                const data = await response.json();
+                console.log('📦 Token exchange response data:', { success: data.success, hasAccessToken: !!data.accessToken });
+
+                if (data.success) {
+                    console.log('✅ Successfully obtained Google Calendar access token');
+                    showSuccess('Successfully connected to Google Calendar!');
+                    notifyParent('success', {
+                        accessToken: data.accessToken,
+                        expiresIn: data.expiresIn
+                    });
+
+                    // Auto-close after 1.5 seconds
+                    setTimeout(() => {
+                        console.log('🚪 Closing OAuth window');
+                        window.close();
+                    }, 1500);
+                } else {
+                    console.error('❌ Token exchange failed:', data.error);
+                    showError(data.error || 'Failed to exchange authorization code');
+                    notifyParent('error', { error: data.error });
+                }
+
+            } catch (err) {
+                console.error('❌ OAuth callback error:', err);
+                showError(err.message || 'An unexpected error occurred');
+                notifyParent('error', { error: err.message });
+            }
+        }
+
+        function showSuccess(message) {
+            iconEl.className = 'icon success';
+            iconEl.innerHTML = '✅';
+            titleEl.textContent = 'Success!';
+            descriptionEl.textContent = message;
+            messageEl.style.display = 'block';
+            messageEl.textContent = 'This window will close automatically...';
+        }
+
+        function showError(message) {
+            iconEl.className = 'icon error';
+            iconEl.innerHTML = '❌';
+            titleEl.textContent = 'Authorization Failed';
+            descriptionEl.textContent = message;
+            messageEl.style.display = 'block';
+            messageEl.className = 'message error-message';
+            messageEl.textContent = 'You can close this window and try again.';
+        }
+
+        function notifyParent(type, data) {
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: type === 'success' ? 'google-calendar-auth-success' : 'google-calendar-auth-error',
+                    ...data
+                }, '*');
+            }
+        }
+
+        // Start the callback handling
+        handleCallback();
+    </script>
+</body>
+</html>
