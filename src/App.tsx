@@ -135,7 +135,7 @@ const EmployeePermissionsPage = withTimeout(() => import("./components/EmployeeP
 const BrandProductPage = withTimeout(() => import("./components/BrandProductPage").then(m => ({ default: m.default })));
 const GoogleCalendarDebugger = withTimeout(() => import("./components/GoogleCalendarDebugger").then(m => ({ default: m.GoogleCalendarDebugger })));
 const ListingManagementDashboard = withTimeout(() => import("./components/ListingManagementDashboard").then(m => ({ default: m.default })));
-const AmazonSellerAccountSetup = withTimeout(() => import("./components/AmazonSellerAccountSetup").then(m => ({ default: m.AmazonSellerAccountSetup })));
+// const AmazonSellerAccountSetup = withTimeout(() => import("./components/AmazonSellerAccountSetup").then(m => ({ default: m.AmazonSellerAccountSetup })));
 const AIListingAutoGenerator = withTimeout(() => import("./components/AIListingAutoGenerator").then(m => ({ default: m.default })));
 const PermissionsManagementSystem = withTimeout(() => import("./components/PermissionsManagementSystem").then(m => ({ default: m.default })));
 
